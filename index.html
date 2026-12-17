@@ -1,0 +1,1574 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hernán Ignacio Romano | Desarrollador de Software a Medida</title>
+  <meta name="description" content="Desarrollador de software a medida y creador de sistemas de gestión (CRMs, portales y web apps) para pymes y negocios reales. Criterio Software." />
+  <meta name="author" content="Hernán Ignacio Romano" />
+  <meta name="theme-color" content="#0B192C" />
+
+  <!-- Open Graph / WhatsApp / Instagram / LinkedIn Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:title" content="Hernán Ignacio Romano — Software a Medida &amp; Sistemas de Gestión" />
+  <meta property="og:description" content="Diseño y construyo sistemas web, CRMs y herramientas de gestión pensadas para negocios reales. Transformo procesos manuales en software simple, rápido y listo para escalar." />
+  <meta property="og:url" content="https://hernanromano.github.io/" />
+  <meta property="og:image" content="https://hernanromano.github.io/assets/og-preview.jpg" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Hernán Ignacio Romano — Software a Medida &amp; Sistemas de Gestión" />
+  <meta name="twitter:description" content="Sistemas web, CRMs, portales de autogestión y automatización de procesos para pymes y negocios reales." />
+  <meta name="twitter:image" content="https://hernanromano.github.io/assets/og-preview.jpg" />
+
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    /* ==========================================================================
+       VARIABLES Y RESET
+       ========================================================================== */
+    :root {
+      --navy-deep: #0B192C;
+      --navy-mid: #0F2942;
+      --navy-light: #1E3A5F;
+      --white: #FFFFFF;
+      --slate-bg: #F4F6F9;
+      --slate-border: #E2E8F0;
+      --text-main: #0B192C;
+      --text-muted: #475569;
+      --text-subtle: #64748B;
+      --accent-blue: #2563EB;
+      --accent-sky: #38BDF8;
+      --accent-soft: rgba(37, 99, 235, 0.08);
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 22px;
+      --shadow-sm: 0 2px 8px rgba(11, 25, 44, 0.04);
+      --shadow-md: 0 10px 28px rgba(11, 25, 44, 0.08);
+      --shadow-lg: 0 18px 40px rgba(11, 25, 44, 0.12);
+      --transition: 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--slate-bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: -0.02em;
+      line-height: 1.22;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    /* ==========================================================================
+       LAYOUT PRINCIPAL (MOBILE-FIRST)
+       ========================================================================== */
+    .top-banner {
+      min-height: 215px;
+      padding: 34px 18px 86px;
+      background: #03060B;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .top-banner::after {
+      content: "";
+      position: absolute;
+      inset: -30%;
+      background:
+        radial-gradient(circle at 75% 30%, rgba(37, 99, 235, 0.22), transparent 45%),
+        radial-gradient(circle at 25% 70%, rgba(15, 41, 66, 0.55), transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(56, 189, 248, 0.1), transparent 45%);
+      animation: bannerDrift 14s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    @keyframes bannerDrift {
+      0% {
+        transform: translate3d(-2%, -2%, 0) scale(1);
+      }
+      100% {
+        transform: translate3d(2%, 2%, 0) scale(1.06);
+      }
+    }
+
+    #banner-particles {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .top-banner-inner {
+      width: 100%;
+      max-width: 1040px;
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      color: var(--white);
+    }
+
+    .banner-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent-sky);
+      background: rgba(56, 189, 248, 0.12);
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      padding: 5px 13px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .banner-badge svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    .banner-headline {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.95);
+      max-width: 680px;
+      margin: 0 auto;
+      line-height: 1.32;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 0 18px 52px;
+      margin-top: -54px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .section {
+      margin-top: 34px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      padding: 0 4px;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .section-title svg {
+      color: var(--accent-blue);
+      width: 20px;
+      height: 20px;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       HERO CARD
+       ========================================================================== */
+    .hero-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 28px 22px;
+      box-shadow: var(--shadow-md);
+      border: 1px solid rgba(226, 232, 240, 0.85);
+      text-align: center;
+    }
+
+    .avatar-wrap {
+      width: 156px;
+      height: 156px;
+      margin: 0 auto 18px;
+      border-radius: 20px;
+      padding: 4px;
+      background: linear-gradient(135deg, var(--accent-sky), var(--accent-blue));
+      box-shadow: 0 10px 24px rgba(37, 99, 235, 0.22);
+      position: relative;
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      object-fit: cover;
+      object-position: center 15%;
+      background-color: var(--slate-bg);
+      border: 3px solid var(--white);
+      display: block;
+    }
+
+    .avatar-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--navy-deep), var(--navy-mid));
+      color: var(--white);
+      border: 3px solid var(--white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 2.5rem;
+      letter-spacing: 0.04em;
+    }
+
+    .hero-name {
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+      margin-bottom: 6px;
+    }
+
+    .hero-tagline {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--accent-blue);
+      margin-bottom: 10px;
+    }
+
+    .hero-location {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      color: var(--text-subtle);
+      background: var(--slate-bg);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero-location svg {
+      width: 14px;
+      height: 14px;
+      color: var(--accent-blue);
+    }
+
+    .hero-bio {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      max-width: 650px;
+      margin: 0 auto 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      max-width: 320px;
+      padding: 14px 24px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, var(--navy-deep), var(--navy-mid));
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.96rem;
+      box-shadow: 0 8px 20px rgba(11, 25, 44, 0.2);
+      transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 26px rgba(37, 99, 235, 0.28);
+      background: linear-gradient(135deg, var(--navy-mid), var(--accent-blue));
+    }
+
+    .btn-primary:active {
+      transform: translateY(0);
+    }
+
+    .utility-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: var(--slate-bg);
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      font-weight: 500;
+      border: 1px solid var(--slate-border);
+      transition: all var(--transition);
+    }
+
+    .btn-pill:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+      background: var(--white);
+    }
+
+    .btn-pill svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    /* ==========================================================================
+       ACCESOS RÁPIDOS (SOCIAL GRID)
+       ========================================================================== */
+    .links-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
+    .link-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--white);
+      padding: 15px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--slate-border);
+      box-shadow: var(--shadow-sm);
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .link-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-blue);
+      box-shadow: var(--shadow-md);
+    }
+
+    .link-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--slate-bg);
+      color: var(--navy-deep);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background var(--transition), color var(--transition);
+    }
+
+    .link-card:hover .link-icon {
+      background: var(--accent-blue);
+      color: var(--white);
+    }
+
+    .link-icon svg {
+      width: 21px;
+      height: 21px;
+    }
+
+    .link-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .link-title {
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--navy-deep);
+    }
+
+    .link-desc {
+      font-size: 0.82rem;
+      color: var(--text-subtle);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .link-arrow {
+      color: var(--text-subtle);
+      transition: transform var(--transition), color var(--transition);
+      flex-shrink: 0;
+    }
+
+    .link-card:hover .link-arrow {
+      color: var(--accent-blue);
+      transform: translateX(3px);
+    }
+
+    .link-card.featured-wa {
+      background: linear-gradient(135deg, var(--navy-deep), var(--navy-mid));
+      border-color: transparent;
+      color: var(--white);
+    }
+
+    .link-card.featured-wa .link-title {
+      color: var(--white);
+    }
+
+    .link-card.featured-wa .link-desc {
+      color: rgba(255, 255, 255, 0.78);
+    }
+
+    .link-card.featured-wa .link-icon {
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--accent-sky);
+    }
+
+    .link-card.featured-wa:hover .link-icon {
+      background: var(--accent-sky);
+      color: var(--navy-deep);
+    }
+
+    .link-card.featured-wa .link-arrow {
+      color: rgba(255, 255, 255, 0.75);
+    }
+
+    /* ==========================================================================
+       SISTEMAS Y SOFTWARE DESARROLLADOS
+       ========================================================================== */
+    .systems-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .system-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--slate-border);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+    }
+
+    .system-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-md);
+      border-color: rgba(37, 99, 235, 0.35);
+    }
+
+    .system-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .system-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 13px;
+      background: var(--accent-soft);
+      color: var(--accent-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .system-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+
+    .system-category {
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy-mid);
+      background: var(--slate-bg);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .system-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy-deep);
+      margin-bottom: 8px;
+    }
+
+    .system-desc {
+      font-size: 0.89rem;
+      color: var(--text-muted);
+      line-height: 1.56;
+      margin-bottom: 12px;
+    }
+
+    .system-examples {
+      font-size: 0.82rem;
+      color: var(--text-subtle);
+      background: var(--slate-bg);
+      border-left: 3px solid var(--accent-blue);
+      padding: 8px 12px;
+      border-radius: 0 8px 8px 0;
+      margin-bottom: 0;
+      line-height: 1.48;
+    }
+
+    .system-examples strong {
+      color: var(--navy-deep);
+      font-weight: 600;
+    }
+
+    .system-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--slate-bg);
+    }
+
+    .feature-tag {
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--navy-mid);
+      background: var(--slate-bg);
+      border: 1px solid var(--slate-border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    /* ==========================================================================
+       STACK Y ENFOQUE TÉCNICO
+       ========================================================================== */
+    .stack-card {
+      background: var(--white);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--slate-border);
+      padding: 20px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stack-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .stack-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: var(--slate-bg);
+      border: 1px solid var(--slate-border);
+      color: var(--navy-deep);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all var(--transition);
+    }
+
+    .stack-pill:hover {
+      background: var(--navy-deep);
+      color: var(--white);
+      border-color: var(--navy-deep);
+      transform: translateY(-2px);
+    }
+
+    .stack-pill svg {
+      width: 15px;
+      height: 15px;
+      color: var(--accent-blue);
+      transition: color var(--transition);
+    }
+
+    .stack-pill:hover svg {
+      color: var(--accent-sky);
+    }
+
+    /* ==========================================================================
+       SOBRE MÍ
+       ========================================================================== */
+    .about-card {
+      background: linear-gradient(135deg, var(--navy-deep) 0%, var(--navy-mid) 100%);
+      color: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 26px 24px;
+      box-shadow: var(--shadow-md);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .about-card::before {
+      content: "";
+      position: absolute;
+      right: -40px;
+      bottom: -40px;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.18), transparent 70%);
+      pointer-events: none;
+    }
+
+    .about-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .about-title svg {
+      color: var(--accent-sky);
+      width: 20px;
+      height: 20px;
+    }
+
+    .about-text {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.65;
+      max-width: 780px;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ==========================================================================
+       FORMULARIO DE CONTACTO
+       ========================================================================== */
+    .contact-card {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--slate-border);
+      padding: 26px 22px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .contact-subtitle {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .contact-form {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-label {
+      font-size: 0.83rem;
+      font-weight: 600;
+      color: var(--navy-deep);
+    }
+
+    .form-input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--slate-border);
+      background: var(--slate-bg);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.93rem;
+      transition: border-color var(--transition), background var(--transition), box-shadow var(--transition);
+    }
+
+    .form-input:focus {
+      outline: none;
+      background: var(--white);
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .form-submit {
+      margin-top: 4px;
+      width: 100%;
+      max-width: none;
+    }
+
+    .form-submit:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .form-status {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.88rem;
+      font-weight: 500;
+      margin-top: 14px;
+    }
+
+    .form-status.success {
+      display: flex;
+      background: rgba(22, 163, 74, 0.1);
+      color: #166534;
+      border: 1px solid rgba(22, 163, 74, 0.25);
+    }
+
+    .form-status svg {
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       FOOTER
+       ========================================================================== */
+    .footer {
+      margin-top: 40px;
+      padding-top: 24px;
+      border-top: 1px solid var(--slate-border);
+      text-align: center;
+      color: var(--text-subtle);
+      font-size: 0.85rem;
+    }
+
+    .footer-quote {
+      font-weight: 500;
+      color: var(--navy-mid);
+      margin-bottom: 14px;
+    }
+
+    .footer-socials {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .footer-social-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: var(--white);
+      border: 1px solid var(--slate-border);
+      color: var(--navy-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all var(--transition);
+    }
+
+    .footer-social-btn:hover {
+      background: var(--navy-deep);
+      color: var(--white);
+      border-color: var(--navy-deep);
+      transform: translateY(-2px);
+    }
+
+    .footer-social-btn svg {
+      width: 17px;
+      height: 17px;
+    }
+
+    /* ==========================================================================
+       TOAST NOTIFICATION
+       ========================================================================== */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--navy-deep);
+      color: var(--white);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .toast svg {
+      color: var(--accent-sky);
+      width: 16px;
+      height: 16px;
+    }
+
+    /* ==========================================================================
+       ANIMACIONES AL HACER SCROLL
+       ========================================================================== */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE TABLET & DESKTOP
+       ========================================================================== */
+    @media (min-width: 720px) {
+      .top-banner {
+        min-height: 265px;
+        padding: 46px 28px 104px;
+      }
+
+      .banner-headline {
+        font-size: 1.65rem;
+      }
+
+      .container {
+        margin-top: -68px;
+        padding: 0 28px 64px;
+      }
+
+      .hero-card {
+        padding: 36px 40px;
+        text-align: left;
+        display: grid;
+        grid-template-columns: 188px 1fr;
+        gap: 32px;
+        align-items: center;
+      }
+
+      .avatar-wrap {
+        width: 188px;
+        height: 188px;
+        margin: 0;
+      }
+
+      .hero-name {
+        font-size: 2rem;
+      }
+
+      .hero-bio {
+        margin: 0 0 22px;
+      }
+
+      .hero-actions {
+        flex-direction: row;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .btn-primary {
+        width: auto;
+      }
+
+      .utility-actions {
+        margin-top: 0;
+      }
+
+      .links-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .link-card.span-full-md {
+        grid-column: 1 / -1;
+      }
+
+      .systems-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .system-card.span-full-md {
+        grid-column: 1 / -1;
+      }
+
+      .about-card {
+        padding: 32px 36px;
+      }
+
+      .contact-card {
+        padding: 32px 36px;
+      }
+
+      .contact-form {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .form-group.span-full-md,
+      .form-submit {
+        grid-column: 1 / -1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Banner superior negro animado con micropartículas azul marino -->
+  <header class="top-banner">
+    <canvas id="banner-particles" aria-hidden="true"></canvas>
+    <div class="top-banner-inner">
+      <div class="banner-badge">
+        <i data-lucide="terminal"></i>
+        <span>Criterio Software &middot; Desarrollo a Medida</span>
+      </div>
+      <p class="banner-headline">Sistemas web y automatización de procesos para negocios reales.</p>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 1. HERO / PRESENTACIÓN PRINCIPAL -->
+    <section class="hero-card reveal visible" aria-label="Presentación principal">
+      <div class="avatar-wrap" id="avatar-container">
+        <!-- Se carga desde PROFILE_CONFIG.photoUrl o muestra iniciales HR -->
+        <div class="avatar-fallback" id="avatar-fallback">HR</div>
+      </div>
+
+      <div class="hero-content">
+        <h1 class="hero-name">Hernán Ignacio Romano</h1>
+        <p class="hero-tagline">Desarrollador de software a medida y sistemas de gestión.</p>
+
+        <div class="hero-location">
+          <i data-lucide="map-pin"></i>
+          <span>Avellaneda, Zona Sur, Buenos Aires, Argentina.</span>
+        </div>
+
+        <p class="hero-bio">
+          Diseño y construyo sistemas web, CRMs y herramientas de gestión pensadas para negocios reales. Transformo procesos manuales en software simple, rápido y listo para escalar.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#contacto" class="btn-primary">
+            <i data-lucide="send"></i>
+            <span>Dejar mis datos para contacto</span>
+          </a>
+
+          <div class="utility-actions">
+            <button type="button" class="btn-pill" id="copy-page-btn" title="Copiar enlace de esta página">
+              <i data-lucide="share-2"></i>
+              <span>Copiar link</span>
+            </button>
+            <button type="button" class="btn-pill" id="copy-email-btn" title="Copiar correo electrónico">
+              <i data-lucide="copy"></i>
+              <span>Copiar correo</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. ACCESOS RÁPIDOS A REDES SOCIALES -->
+    <section class="section reveal" aria-labelledby="links-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="links-heading">
+          <i data-lucide="link"></i>
+          <span>Accesos Rápidos</span>
+        </h2>
+      </div>
+
+      <div class="links-grid" id="social-links-grid">
+        <!-- Renderizado dinámicamente desde SOCIAL_LINKS -->
+      </div>
+    </section>
+
+    <!-- 3. SISTEMAS Y SOFTWARE DESARROLLADOS -->
+    <section class="section reveal" aria-labelledby="systems-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="systems-heading">
+          <i data-lucide="terminal"></i>
+          <span>Sistemas y Software Desarrollados</span>
+        </h2>
+      </div>
+
+      <div class="systems-grid">
+        <!-- 1. Criterio Software -->
+        <article class="system-card span-full-md">
+          <div>
+            <div class="system-top">
+              <div class="system-icon">
+                <i data-lucide="code-2"></i>
+              </div>
+              <span class="system-category">Estudio / Marca</span>
+            </div>
+            <h3 class="system-title">Criterio Software (Desarrollo a Medida)</h3>
+            <p class="system-desc">
+              Marca bajo la cual diseño y despliego aplicaciones web, paneles administrativos y herramientas internas adaptadas al flujo de trabajo de cada pyme.
+            </p>
+            <p class="system-examples">
+              <strong>Ejemplos:</strong> Paneles de control para pymes, sistemas internos de stock y facturación, y web apps diseñadas a medida.<br />
+              <strong>Quiénes lo pueden usar:</strong> Pymes en crecimiento, talleres y fábricas, distribuidoras, comercios con múltiples sucursales y estudios de servicios profesionales.
+            </p>
+          </div>
+        </article>
+
+        <!-- 2. CRM y Gestión Comercial -->
+        <article class="system-card">
+          <div>
+            <div class="system-top">
+              <div class="system-icon">
+                <i data-lucide="briefcase"></i>
+              </div>
+              <span class="system-category">Gestión Comercial</span>
+            </div>
+            <h3 class="system-title">CRM y Gestión Comercial</h3>
+            <p class="system-desc">
+              Sistema interno integral para administrar contactos, agenda de visitas, presupuestos, conversión a pedidos, seguimiento de estados y control operativo en un solo lugar.
+            </p>
+            <p class="system-examples">
+              <strong>Ejemplos:</strong> Seguimiento de clientes y vendedores, agenda de visitas comerciales, cotizadores y control de pedidos por etapa.<br />
+              <strong>Quiénes lo pueden usar:</strong> Equipos de ventas y vendedores en calle, inmobiliarias, agencias comerciales, empresas de servicios técnicos y distribuidoras mayoristas.
+            </p>
+          </div>
+        </article>
+
+        <!-- 3. Portal de Autogestión para Clientes -->
+        <article class="system-card">
+          <div>
+            <div class="system-top">
+              <div class="system-icon">
+                <i data-lucide="user-cog"></i>
+              </div>
+              <span class="system-category">Portal Cliente</span>
+            </div>
+            <h3 class="system-title">Portal de Autogestión para Clientes</h3>
+            <p class="system-desc">
+              Plataforma web orientada al cliente final para cargar datos, especificaciones de pedidos, notas y registro de pagos, pensada para conectarse directo al flujo de administración.
+            </p>
+            <p class="system-examples">
+              <strong>Ejemplos:</strong> Carga de pedidos mayoristas, envío de comprobantes de pago, consulta de estado en tiempo real y descarga de documentación.<br />
+              <strong>Quiénes lo pueden usar:</strong> Proveedores y mayoristas, imprentas y gráficas, fabricantes a pedido, estudios contables o jurídicos y academias o instituciones.
+            </p>
+          </div>
+        </article>
+
+        <!-- 4. Sistema de Turnos e Ingresos -->
+        <article class="system-card">
+          <div>
+            <div class="system-top">
+              <div class="system-icon">
+                <i data-lucide="calendar-check"></i>
+              </div>
+              <span class="system-category">Demo Funcional</span>
+            </div>
+            <h3 class="system-title">Sistema de Turnos e Ingresos</h3>
+            <p class="system-desc">
+              Web app pensada para negocios que trabajan con agenda diaria, con reserva online de turnos, recordatorios, control de caja e ingresos por profesional o servicio.
+            </p>
+            <p class="system-examples">
+              <strong>Ejemplos:</strong> Agenda online, historial por cliente y caja diaria.<br />
+              <strong>Quiénes lo pueden usar:</strong> Barberías, peluquerías, salones de estética (manicura, pestañas, cejas), consultorios médicos u odontológicos, kinesiólogos y estudios de tatuajes.
+            </p>
+          </div>
+        </article>
+
+        <!-- 5. Calculadoras de Costos y Automatización de Procesos -->
+        <article class="system-card">
+          <div>
+            <div class="system-top">
+              <div class="system-icon">
+                <i data-lucide="calculator"></i>
+              </div>
+              <span class="system-category">Costos &amp; Procesos</span>
+            </div>
+            <h3 class="system-title">Calculadoras de Costos y Automatización de Procesos</h3>
+            <p class="system-desc">
+              Herramientas para cálculo automático de costos/precios y desarrollo de flujos de trabajo automatizados para optimizar ventas, presupuestos y tareas operativas.
+            </p>
+            <p class="system-examples">
+              <strong>Ejemplos:</strong> Calculadoras de presupuestos y márgenes de ganancia, envío automático de comprobantes y generación de reportes.<br />
+              <strong>Quiénes lo pueden usar:</strong> Tiendas e-commerce, talleres de fabricación y oficios (carpintería, herrería, textil), agencias de marketing, emprendedores y negocios con alta demanda de cotizaciones.
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. STACK Y ENFOQUE TÉCNICO -->
+    <section class="section reveal" aria-labelledby="stack-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="stack-heading">
+          <i data-lucide="cpu"></i>
+          <span>Stack y Enfoque Técnico</span>
+        </h2>
+      </div>
+
+      <div class="stack-card">
+        <div class="stack-pills">
+          <span class="stack-pill"><i data-lucide="globe"></i> Web Apps</span>
+          <span class="stack-pill"><i data-lucide="layout-dashboard"></i> CRM &amp; Paneles Admin</span>
+          <span class="stack-pill"><i data-lucide="workflow"></i> Automatización de Procesos</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. SOBRE MÍ -->
+    <section class="section reveal" aria-labelledby="about-heading">
+      <div class="about-card">
+        <h2 class="about-title" id="about-heading">
+          <i data-lucide="user-check"></i>
+          <span>Sobre Mí</span>
+        </h2>
+        <p class="about-text">
+          Me enfoco en entender cómo funciona un negocio en el día a día para construir exactamente el software que necesita, sin funciones de relleno ni sistemas complicados. Priorizo el criterio técnico, la velocidad de uso y que la herramienta realmente ahorre tiempo.
+        </p>
+      </div>
+    </section>
+
+    <!-- 6. FORMULARIO DE CONTACTO -->
+    <section class="section reveal" id="contacto" aria-labelledby="contact-heading">
+      <div class="section-header">
+        <h2 class="section-title" id="contact-heading">
+          <i data-lucide="mail-plus"></i>
+          <span>¿Querés que te contacte?</span>
+        </h2>
+      </div>
+
+      <div class="contact-card">
+        <p class="contact-subtitle">
+          Dejame tus datos y me comunico con vos para conversar sobre el sistema o automatización que necesitás.
+        </p>
+
+        <form id="contact-form" class="contact-form">
+          <div class="form-group">
+            <label for="contact-name" class="form-label">Nombre y Apellido</label>
+            <input type="text" id="contact-name" name="nombre" class="form-input" placeholder="Ej: Juan Pérez" required />
+          </div>
+
+          <div class="form-group">
+            <label for="contact-phone" class="form-label">Teléfono / WhatsApp</label>
+            <input type="tel" id="contact-phone" name="telefono" class="form-input" placeholder="Ej: 11 1234-5678" required />
+          </div>
+
+          <div class="form-group span-full-md">
+            <label for="contact-email" class="form-label">Correo electrónico</label>
+            <input type="email" id="contact-email" name="email" class="form-input" placeholder="Ej: juan@empresa.com" required />
+          </div>
+
+          <button type="submit" id="contact-submit-btn" class="btn-primary form-submit">
+            <i data-lucide="send"></i>
+            <span>Enviar mis datos</span>
+          </button>
+        </form>
+
+        <div id="form-status" class="form-status" role="status" aria-live="polite">
+          <i data-lucide="check-circle-2"></i>
+          <span id="form-status-text">¡Gracias! Recibí tus datos y me pongo en contacto a la brevedad.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FOOTER / CIERRE -->
+    <footer class="footer reveal">
+      <p class="footer-quote">Software a medida, criterio técnico y automatización real.</p>
+      <div class="footer-socials" id="footer-socials">
+        <!-- Renderizado dinámicamente desde SOCIAL_LINKS -->
+      </div>
+      <p>&copy; 2026 Hernán Ignacio Romano &middot; Criterio Software</p>
+    </footer>
+
+  </main>
+
+  <!-- Toast de confirmación ("¡Copiado!") -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <i data-lucide="check-circle-2"></i>
+    <span id="toast-message">¡Copiado!</span>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       CONFIGURACIÓN EDITABLE — ACTUALIZÁ AQUÍ TUS LINKS Y FOTO DE PERFIL
+       ========================================================================== */
+    const PROFILE_CONFIG = {
+      // Ruta local (ej: "assets/perfil.png") o URL pública de tu foto de perfil.
+      // Si se deja vacío o no carga la imagen, se muestran tus iniciales "HR".
+      photoUrl: "assets/perfil.png",
+      email: "hromano.sistemas@gmail.com"
+    };
+
+    const SOCIAL_LINKS = [
+      {
+        id: "instagram",
+        title: "Instagram",
+        desc: "@systemprompt_ — Proyectos y automatizaciones",
+        url: "https://instagram.com/systemprompt_",
+        icon: "instagram"
+      },
+      {
+        id: "email",
+        title: "Correo Electrónico",
+        desc: PROFILE_CONFIG.email,
+        url: `mailto:${PROFILE_CONFIG.email}`,
+        icon: "mail"
+      }
+    ];
+
+    /* ==========================================================================
+       INICIALIZACIÓN DE LA INTERFAZ
+       ========================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      initBannerParticles();
+      initAvatar();
+      renderSocialLinks();
+      renderFooterSocials();
+      initCopyButtons();
+      initContactForm();
+      initScrollReveal();
+
+      if (window.lucide) {
+        window.lucide.createIcons();
+      }
+    });
+
+    function initBannerParticles() {
+      const canvas = document.getElementById("banner-particles");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      const banner = canvas.parentElement;
+
+      let width = 0;
+      let height = 0;
+      let particles = [];
+
+      const palette = [
+        "rgba(37, 99, 235, 0.9)",
+        "rgba(56, 189, 248, 0.85)",
+        "rgba(29, 78, 216, 0.95)",
+        "rgba(96, 165, 250, 0.8)"
+      ];
+
+      function resize() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = banner.clientWidth;
+        height = banner.clientHeight;
+        canvas.width = width * dpr;
+        canvas.height = height * dpr;
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const count = Math.max(36, Math.floor((width * height) / 5200));
+        particles = Array.from({ length: count }, () => ({
+          x: Math.random() * width,
+          y: Math.random() * height,
+          r: Math.random() * 2 + 0.8,
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.35 - 0.08,
+          color: palette[Math.floor(Math.random() * palette.length)],
+          pulse: Math.random() * Math.PI * 2,
+          pulseSpeed: 0.02 + Math.random() * 0.03
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.pulse += p.pulseSpeed;
+
+          if (p.x < -10) p.x = width + 10;
+          if (p.x > width + 10) p.x = -10;
+          if (p.y < -10) p.y = height + 10;
+          if (p.y > height + 10) p.y = -10;
+
+          const alpha = 0.55 + Math.sin(p.pulse) * 0.4;
+
+          ctx.save();
+          ctx.globalAlpha = Math.max(0.2, alpha);
+          ctx.fillStyle = p.color;
+          ctx.shadowColor = "#2563EB";
+          ctx.shadowBlur = 10;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+
+          // Conexiones sutiles entre partículas cercanas
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const dx = p.x - p2.x;
+            const dy = p.y - p2.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist < 95) {
+              ctx.save();
+              ctx.strokeStyle = `rgba(37, 99, 235, ${(1 - dist / 95) * 0.22})`;
+              ctx.lineWidth = 0.7;
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.stroke();
+              ctx.restore();
+            }
+          }
+        }
+
+        requestAnimationFrame(draw);
+      }
+
+      resize();
+      window.addEventListener("resize", resize);
+      requestAnimationFrame(draw);
+    }
+
+    function initAvatar() {
+      const container = document.getElementById("avatar-container");
+      const fallback = document.getElementById("avatar-fallback");
+
+      if (!PROFILE_CONFIG.photoUrl) return;
+
+      const img = document.createElement("img");
+      img.src = PROFILE_CONFIG.photoUrl;
+      img.alt = "Hernán Ignacio Romano";
+      img.className = "avatar-img";
+
+      img.onload = () => {
+        fallback.remove();
+        container.appendChild(img);
+      };
+      img.onerror = () => {
+        // Mantiene las iniciales "HR" si la imagen no está disponible
+      };
+    }
+
+    function initContactForm() {
+      const form = document.getElementById("contact-form");
+      const submitBtn = document.getElementById("contact-submit-btn");
+      const statusBox = document.getElementById("form-status");
+      const statusText = document.getElementById("form-status-text");
+
+      if (!form) return;
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const nombre = document.getElementById("contact-name").value.trim();
+        const telefono = document.getElementById("contact-phone").value.trim();
+        const email = document.getElementById("contact-email").value.trim();
+
+        submitBtn.disabled = true;
+        submitBtn.querySelector("span").textContent = "Enviando...";
+
+        try {
+          // Envío sin backend vía FormSubmit hacia tu correo (al publicar en GitHub Pages)
+          const response = await fetch(`https://formsubmit.co/ajax/${PROFILE_CONFIG.email}`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              "Accept": "application/json"
+            },
+            body: JSON.stringify({
+              _subject: `Nuevo contacto desde la web: ${nombre}`,
+              Nombre_y_Apellido: nombre,
+              Telefono: telefono,
+              Correo: email
+            })
+          });
+
+          if (!response.ok) throw new Error("Error en el envío");
+
+          statusText.textContent = "¡Gracias! Recibí tus datos y me pongo en contacto a la brevedad.";
+          statusBox.className = "form-status success";
+          form.reset();
+          showToast("¡Datos enviados!");
+        } catch (err) {
+          // Respaldo automático con el cliente de correo si se prueba en local o sin conexión
+          const subject = encodeURIComponent(`Nuevo contacto web: ${nombre}`);
+          const body = encodeURIComponent(
+            `Nombre y Apellido: ${nombre}\nTeléfono: ${telefono}\nCorreo: ${email}`
+          );
+          window.location.href = `mailto:${PROFILE_CONFIG.email}?subject=${subject}&body=${body}`;
+          statusText.textContent = "Se abrió tu aplicación de correo para completar el envío.";
+          statusBox.className = "form-status success";
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.querySelector("span").textContent = "Enviar mis datos";
+        }
+      });
+    }
+
+    function getIconHtml(iconName) {
+      if (iconName === "instagram") {
+        return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line></svg>`;
+      }
+      return `<i data-lucide="${iconName}"></i>`;
+    }
+
+    function renderSocialLinks() {
+      const grid = document.getElementById("social-links-grid");
+
+      SOCIAL_LINKS.forEach((item) => {
+        const a = document.createElement("a");
+        a.href = item.url;
+        if (!item.url.startsWith("mailto:")) {
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+        }
+
+        a.className = "link-card";
+        if (item.featured) a.classList.add("featured-wa");
+        if (item.spanFullOnDesktop) a.classList.add("span-full-md");
+
+        a.innerHTML = `
+          <div class="link-icon">
+            ${getIconHtml(item.icon)}
+          </div>
+          <div class="link-info">
+            <div class="link-title">${item.title}</div>
+            <div class="link-desc">${item.desc}</div>
+          </div>
+          <i data-lucide="chevron-right" class="link-arrow"></i>
+        `;
+
+        grid.appendChild(a);
+      });
+    }
+
+    function renderFooterSocials() {
+      const footer = document.getElementById("footer-socials");
+
+      SOCIAL_LINKS.forEach((item) => {
+        const a = document.createElement("a");
+        a.href = item.url;
+        a.className = "footer-social-btn";
+        a.title = item.title;
+        a.setAttribute("aria-label", item.title);
+        if (!item.url.startsWith("mailto:")) {
+          a.target = "_blank";
+          a.rel = "noopener noreferrer";
+        }
+        a.innerHTML = getIconHtml(item.icon);
+        footer.appendChild(a);
+      });
+    }
+
+    function initCopyButtons() {
+      document.getElementById("copy-page-btn").addEventListener("click", () => {
+        copyToClipboard(window.location.href, "¡Link copiado!");
+      });
+
+      document.getElementById("copy-email-btn").addEventListener("click", () => {
+        copyToClipboard(PROFILE_CONFIG.email, "¡Correo copiado!");
+      });
+    }
+
+    function copyToClipboard(text, message) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => showToast(message));
+      } else {
+        const tempInput = document.createElement("input");
+        tempInput.value = text;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand("copy");
+        document.body.removeChild(tempInput);
+        showToast(message);
+      }
+    }
+
+    let toastTimeout;
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      const toastMsg = document.getElementById("toast-message");
+      toastMsg.textContent = message;
+      toast.classList.add("show");
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 2400);
+    }
+
+    function initScrollReveal() {
+      const reveals = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window)) {
+        reveals.forEach((el) => el.classList.add("visible"));
+        return;
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("visible");
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+
+      reveals.forEach((el) => observer.observe(el));
+    }
+  </script>
+</body>
+</html>
