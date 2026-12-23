@@ -1,0 +1,16 @@
+{
+  "name": "systemprompt-presentacion",
+  "version": "1.0.0",
+  "description": "Página de presentación personal de Hernán Ignacio Romano (systemprompt) con base de datos PostgreSQL y panel de contactos.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  }
+}

@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Panel de Contactos | systemprompt</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    :root {
+      --navy-deep: #0B192C;
+      --navy-mid: #0F2942;
+      --white: #FFFFFF;
+      --slate-bg: #F4F6F9;
+      --slate-border: #E2E8F0;
+      --text-main: #0B192C;
+      --text-muted: #475569;
+      --text-subtle: #64748B;
+      --accent-blue: #2563EB;
+      --accent-sky: #38BDF8;
+      --success: #16A34A;
+      --warning: #D97706;
+      --danger: #DC2626;
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 2px 8px rgba(11, 25, 44, 0.04);
+      --shadow-md: 0 12px 28px rgba(11, 25, 44, 0.08);
+      --transition: 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--slate-bg);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    .topbar {
+      background: var(--navy-deep);
+      color: var(--white);
+      padding: 16px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      font-size: 1.05rem;
+    }
+
+    .brand svg {
+      color: var(--accent-sky);
+      width: 20px;
+      height: 20px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 15px;
+      border-radius: var(--radius-sm);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: all var(--transition);
+      text-decoration: none;
+    }
+
+    .btn svg {
+      width: 15px;
+      height: 15px;
+    }
+
+    .btn-primary {
+      background: var(--accent-blue);
+      color: var(--white);
+    }
+
+    .btn-primary:hover {
+      background: #1D4ED8;
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--navy-deep);
+      border-color: var(--slate-border);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-blue);
+      color: var(--accent-blue);
+    }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--white);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .btn-ghost-light:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-danger-ghost {
+      background: transparent;
+      color: var(--danger);
+      padding: 6px 10px;
+    }
+
+    .btn-danger-ghost:hover {
+      background: rgba(220, 38, 38, 0.08);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 28px 18px 56px;
+    }
+
+    /* LOGIN */
+    .login-wrap {
+      max-width: 420px;
+      margin: 64px auto;
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      padding: 32px 28px;
+      border: 1px solid var(--slate-border);
+      box-shadow: var(--shadow-md);
+    }
+
+    .login-title {
+      font-size: 1.35rem;
+      margin-bottom: 6px;
+    }
+
+    .login-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--slate-border);
+      background: var(--slate-bg);
+      color: var(--text-main);
+      font-size: 0.92rem;
+    }
+
+    .input:focus {
+      outline: none;
+      background: var(--white);
+      border-color: var(--accent-blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .login-error {
+      margin-top: 12px;
+      font-size: 0.84rem;
+      color: var(--danger);
+      display: none;
+    }
+
+    /* DASHBOARD */
+    .hidden {
+      display: none !important;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: var(--white);
+      border: 1px solid var(--slate-border);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-subtle);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--navy-deep);
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      flex: 1;
+      min-width: 240px;
+    }
+
+    .toolbar-left .input {
+      max-width: 300px;
+      background: var(--white);
+    }
+
+    .select {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--slate-border);
+      background: var(--white);
+      color: var(--text-main);
+      font-size: 0.88rem;
+      font-weight: 500;
+    }
+
+    .table-card {
+      background: var(--white);
+      border: 1px solid var(--slate-border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+    }
+
+    th, td {
+      text-align: left;
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--slate-bg);
+      font-size: 0.88rem;
+    }
+
+    th {
+      background: var(--slate-bg);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-subtle);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .contact-name {
+      font-weight: 600;
+      color: var(--navy-deep);
+    }
+
+    .contact-link {
+      color: var(--accent-blue);
+      text-decoration: none;
+    }
+
+    .contact-link:hover {
+      text-decoration: underline;
+    }
+
+    .status-select {
+      padding: 6px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--slate-border);
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .status-nuevo {
+      background: rgba(37, 99, 235, 0.1);
+      color: #1D4ED8;
+      border-color: rgba(37, 99, 235, 0.25);
+    }
+
+    .status-contactado {
+      background: rgba(217, 119, 6, 0.12);
+      color: #B45309;
+      border-color: rgba(217, 119, 6, 0.25);
+    }
+
+    .status-cerrado {
+      background: rgba(22, 163, 74, 0.1);
+      color: #15803D;
+      border-color: rgba(22, 163, 74, 0.25);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 48px 20px;
+      color: var(--text-subtle);
+      font-size: 0.92rem;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--navy-deep);
+      color: var(--white);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 100;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="brand">
+      <i data-lucide="database"></i>
+      <span>systemprompt &middot; Panel de Contactos</span>
+    </div>
+    <div class="topbar-actions">
+      <a href="/" class="btn btn-ghost-light">
+        <i data-lucide="arrow-left"></i>
+        <span>Ver página</span>
+      </a>
+      <button type="button" id="logout-btn" class="btn btn-ghost-light hidden">
+        <i data-lucide="log-out"></i>
+        <span>Salir</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- LOGIN -->
+    <section id="login-section" class="login-wrap">
+      <h1 class="login-title">Acceso privado</h1>
+      <p class="login-desc">Ingresá tu contraseña de administrador para ver los contactos guardados.</p>
+      <form id="login-form">
+        <input type="password" id="admin-password" class="input" placeholder="Contraseña" required autofocus />
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 12px; padding: 12px;">
+          <i data-lucide="lock-open"></i>
+          <span>Ingresar</span>
+        </button>
+      </form>
+      <p id="login-error" class="login-error">Contraseña incorrecta.</p>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="dashboard-section" class="hidden">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Total de contactos</div>
+          <div class="stat-value" id="stat-total">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Nuevos (sin responder)</div>
+          <div class="stat-value" id="stat-new">0</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Contactados</div>
+          <div class="stat-value" id="stat-contacted">0</div>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="toolbar-left">
+          <input type="search" id="search-input" class="input" placeholder="Buscar por nombre, teléfono o correo..." />
+          <select id="filter-status" class="select">
+            <option value="todos">Todos los estados</option>
+            <option value="nuevo">Nuevo</option>
+            <option value="contactado">Contactado</option>
+            <option value="cerrado">Cerrado</option>
+          </select>
+        </div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" id="refresh-btn" class="btn btn-outline">
+            <i data-lucide="refresh-cw"></i>
+            <span>Actualizar</span>
+          </button>
+          <button type="button" id="export-btn" class="btn btn-primary">
+            <i data-lucide="download"></i>
+            <span>Exportar CSV</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Nombre y Apellido</th>
+              <th>Teléfono</th>
+              <th>Correo</th>
+              <th>Fecha</th>
+              <th>Estado</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="contacts-tbody"></tbody>
+        </table>
+        <div id="empty-state" class="empty-state hidden">
+          No hay contactos que coincidan con la búsqueda.
+        </div>
+      </div>
+
+      <h2 style="font-size: 1.15rem; margin: 32px 0 12px; color: var(--navy-deep);">Comentarios de clientes</h2>
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Rubro / Sistema</th>
+              <th>Calif.</th>
+              <th>Comentario</th>
+              <th>Visible</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="comments-tbody"></tbody>
+        </table>
+        <div id="comments-empty-state" class="empty-state hidden">
+          Todavía no hay comentarios publicados.
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = "sp_admin_pass";
+    let adminPass = sessionStorage.getItem(STORAGE_KEY) || "";
+    let allContacts = [];
+
+    const loginSection = document.getElementById("login-section");
+    const dashboardSection = document.getElementById("dashboard-section");
+    const logoutBtn = document.getElementById("logout-btn");
+    const loginError = document.getElementById("login-error");
+
+    document.addEventListener("DOMContentLoaded", () => {
+      if (window.lucide) window.lucide.createIcons();
+      if (adminPass) {
+        loadContacts(true);
+      }
+    });
+
+    document.getElementById("login-form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      adminPass = document.getElementById("admin-password").value;
+      loginError.style.display = "none";
+      const ok = await loadContacts(false);
+      if (ok) {
+        sessionStorage.setItem(STORAGE_KEY, adminPass);
+      }
+    });
+
+    logoutBtn.addEventListener("click", () => {
+      sessionStorage.removeItem(STORAGE_KEY);
+      adminPass = "";
+      allContacts = [];
+      dashboardSection.classList.add("hidden");
+      logoutBtn.classList.add("hidden");
+      loginSection.classList.remove("hidden");
+      document.getElementById("admin-password").value = "";
+    });
+
+    document.getElementById("search-input").addEventListener("input", renderTable);
+    document.getElementById("filter-status").addEventListener("change", renderTable);
+    document.getElementById("refresh-btn").addEventListener("click", () => loadContacts(false));
+    document.getElementById("export-btn").addEventListener("click", exportCsv);
+
+    async function loadContacts(silent) {
+      try {
+        const res = await fetch("/api/contacts", {
+          headers: { "x-admin-password": adminPass }
+        });
+
+        if (res.status === 401) {
+          sessionStorage.removeItem(STORAGE_KEY);
+          if (!silent) loginError.style.display = "block";
+          return false;
+        }
+
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.error || "Error al cargar");
+
+        allContacts = data.contacts || [];
+        loginSection.classList.add("hidden");
+        dashboardSection.classList.remove("hidden");
+        logoutBtn.classList.remove("hidden");
+        renderStats();
+        renderTable();
+        loadAdminComments();
+        return true;
+      } catch (err) {
+        if (!silent) showToast("Error de conexión con el servidor");
+        return false;
+      }
+    }
+
+    function renderStats() {
+      document.getElementById("stat-total").textContent = allContacts.length;
+      document.getElementById("stat-new").textContent = allContacts.filter((c) => c.estado === "nuevo").length;
+      document.getElementById("stat-contacted").textContent = allContacts.filter((c) => c.estado === "contactado").length;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById("contacts-tbody");
+      const empty = document.getElementById("empty-state");
+      const query = document.getElementById("search-input").value.trim().toLowerCase();
+      const statusFilter = document.getElementById("filter-status").value;
+
+      const filtered = allContacts.filter((c) => {
+        const matchesStatus = statusFilter === "todos" || c.estado === statusFilter;
+        const matchesQuery =
+          !query ||
+          c.nombre.toLowerCase().includes(query) ||
+          c.telefono.toLowerCase().includes(query) ||
+          c.email.toLowerCase().includes(query);
+        return matchesStatus && matchesQuery;
+      });
+
+      tbody.innerHTML = "";
+
+      if (filtered.length === 0) {
+        empty.classList.remove("hidden");
+        return;
+      }
+
+      empty.classList.add("hidden");
+
+      filtered.forEach((c) => {
+        const tr = document.createElement("tr");
+        const dateStr = new Date(c.created_at).toLocaleString("es-AR", {
+          day: "2-digit",
+          month: "2-digit",
+          year: "numeric",
+          hour: "2-digit",
+          minute: "2-digit"
+        });
+
+        tr.innerHTML = `
+          <td class="contact-name">${escapeHtml(c.nombre)}</td>
+          <td><a class="contact-link" href="tel:${escapeHtml(c.telefono)}">${escapeHtml(c.telefono)}</a></td>
+          <td><a class="contact-link" href="mailto:${escapeHtml(c.email)}">${escapeHtml(c.email)}</a></td>
+          <td style="color: var(--text-subtle); white-space: nowrap;">${escapeHtml(dateStr)}</td>
+          <td>
+            <select class="status-select status-${escapeHtml(c.estado)}" data-id="${c.id}">
+              <option value="nuevo" ${c.estado === "nuevo" ? "selected" : ""}>Nuevo</option>
+              <option value="contactado" ${c.estado === "contactado" ? "selected" : ""}>Contactado</option>
+              <option value="cerrado" ${c.estado === "cerrado" ? "selected" : ""}>Cerrado</option>
+            </select>
+          </td>
+          <td style="text-align: right;">
+            <button type="button" class="btn btn-danger-ghost delete-btn" data-id="${c.id}" title="Eliminar contacto">
+              Eliminar
+            </button>
+          </td>
+        `;
+
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll(".status-select").forEach((sel) => {
+        sel.addEventListener("change", async (e) => {
+          const id = Number(e.target.dataset.id);
+          const estado = e.target.value;
+          const res = await fetch(`/api/contacts/${id}`, {
+            method: "PATCH",
+            headers: {
+              "Content-Type": "application/json",
+              "x-admin-password": adminPass
+            },
+            body: JSON.stringify({ estado })
+          });
+          if (res.ok) {
+            const item = allContacts.find((x) => x.id === id);
+            if (item) item.estado = estado;
+            renderStats();
+            renderTable();
+            showToast("Estado actualizado");
+          }
+        });
+      });
+
+      tbody.querySelectorAll(".delete-btn").forEach((btn) => {
+        btn.addEventListener("click", async (e) => {
+          const id = Number(e.target.dataset.id);
+          if (!confirm("¿Seguro que querés eliminar este contacto?")) return;
+          const res = await fetch(`/api/contacts/${id}`, {
+            method: "DELETE",
+            headers: { "x-admin-password": adminPass }
+          });
+          if (res.ok) {
+            allContacts = allContacts.filter((x) => x.id !== id);
+            renderStats();
+            renderTable();
+            showToast("Contacto eliminado");
+          }
+        });
+      });
+    }
+
+    let allComments = [];
+
+    async function loadAdminComments() {
+      try {
+        const res = await fetch("/api/admin/comments", {
+          headers: { "x-admin-password": adminPass }
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          allComments = data.comments || [];
+          renderAdminComments();
+        }
+      } catch {
+        // Ignore silently
+      }
+    }
+
+    function renderAdminComments() {
+      const tbody = document.getElementById("comments-tbody");
+      const empty = document.getElementById("comments-empty-state");
+      tbody.innerHTML = "";
+
+      if (!allComments.length) {
+        empty.classList.remove("hidden");
+        return;
+      }
+      empty.classList.add("hidden");
+
+      allComments.forEach((c) => {
+        const tr = document.createElement("tr");
+        const visible = c.aprobado !== false;
+        tr.innerHTML = `
+          <td class="contact-name">${escapeHtml(c.nombre)}</td>
+          <td>${escapeHtml(c.rubro || "-")}</td>
+          <td>${"★".repeat(c.calificacion || 5)}</td>
+          <td style="max-width: 320px;">${escapeHtml(c.comentario)}</td>
+          <td>
+            <button type="button" class="btn btn-outline toggle-comment-btn" data-id="${c.id}" data-visible="${visible}" style="padding: 5px 10px; font-size: 0.78rem;">
+              ${visible ? "Visible" : "Oculto"}
+            </button>
+          </td>
+          <td style="text-align: right;">
+            <button type="button" class="btn btn-danger-ghost delete-comment-btn" data-id="${c.id}">
+              Eliminar
+            </button>
+          </td>
+        `;
+        tbody.appendChild(tr);
+      });
+
+      tbody.querySelectorAll(".toggle-comment-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = Number(btn.dataset.id);
+          const current = btn.dataset.visible === "true";
+          const res = await fetch(`/api/admin/comments/${id}`, {
+            method: "PATCH",
+            headers: {
+              "Content-Type": "application/json",
+              "x-admin-password": adminPass
+            },
+            body: JSON.stringify({ aprobado: !current })
+          });
+          if (res.ok) {
+            const item = allComments.find((x) => x.id === id);
+            if (item) item.aprobado = !current;
+            renderAdminComments();
+            showToast(!current ? "Comentario visible" : "Comentario oculto");
+          }
+        });
+      });
+
+      tbody.querySelectorAll(".delete-comment-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const id = Number(btn.dataset.id);
+          if (!confirm("¿Eliminar este comentario?")) return;
+          const res = await fetch(`/api/admin/comments/${id}`, {
+            method: "DELETE",
+            headers: { "x-admin-password": adminPass }
+          });
+          if (res.ok) {
+            allComments = allComments.filter((x) => x.id !== id);
+            renderAdminComments();
+            showToast("Comentario eliminado");
+          }
+        });
+      });
+    }
+
+    function exportCsv() {
+      if (!allContacts.length) {
+        showToast("No hay contactos para exportar");
+        return;
+      }
+      const headers = ["ID", "Nombre y Apellido", "Telefono", "Correo", "Estado", "Fecha"];
+      const rows = allContacts.map((c) => [
+        c.id,
+        c.nombre,
+        c.telefono,
+        c.email,
+        c.estado,
+        c.created_at
+      ]);
+      const csv = [headers, ...rows]
+        .map((row) => row.map((v) => `"${String(v).replace(/"/g, '""')}"`).join(","))
+        .join("\n");
+
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `contactos-systemprompt-${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      toast.textContent = msg;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2200);
+    }
+  </script>
+</body>
+</html>
